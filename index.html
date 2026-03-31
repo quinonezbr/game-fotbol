@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLAZO LOCO '90</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div id="main-menu" class="menu-screen">
+            <h1>GOLAZO LOCO<br><span id="level-title">'90 - NIVEL 1</span></h1>
+            <p id="level-desc" style="font-size: 14px; margin-bottom: 20px; color: #a0a0a0; line-height: 1.5; text-align: center; max-width: 600px;">¡Vence a los mejores equipos del mundo!<br>Siguiente objetivo: Marcar 3 goles.</p>
+            
+            <style>
+                .level-selector { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
+                .level-btn { font-size: 14px; padding: 10px 15px; opacity: 0.6; transition: opacity 0.2s, transform 0.2s; }
+                .level-btn:hover { opacity: 0.8; transform: scale(1.05); }
+                .level-btn.active { opacity: 1; transform: scale(1.1); box-shadow: 0 0 10px #e94560; border-color: #e94560; }
+            </style>
+            <div class="level-selector">
+                <button class="level-btn menu-btn active" data-level="1" data-goals="3">Nivel 1</button>
+                <button class="level-btn menu-btn" data-level="2" data-goals="5">Nivel 2</button>
+                <button class="level-btn menu-btn" data-level="3" data-goals="7">Nivel 3</button>
+                <button class="level-btn menu-btn" data-level="4" data-goals="9">Nivel 4</button>
+                <button class="level-btn menu-btn" data-level="5" data-goals="11">Nivel 5</button>
+            </div>
+
+            <button id="btn-play" class="menu-btn blinking">PRESS START</button>
+            <button id="btn-sound" class="menu-btn">Sonido: Activado</button>
+        </div>
+
+        <div id="team-menu" class="menu-screen" style="display: none;">
+            <h1>SELECT YOUR TEAM</h1>
+            <p style="font-size: 14px; color: #a0a0a0; margin-bottom: 20px;">Pick your nation for the Tecmo Cup</p>
+            <div id="team-list" class="team-selector">
+                <!-- Teams will be injected here via JS -->
+            </div>
+            <button id="btn-start-game" class="menu-btn" style="margin-top: 20px; width: 300px;">KICK OFF!</button>
+            <button id="btn-back-from-team" class="menu-btn secondary-btn" style="width: auto;">Atrás</button>
+        </div>
+        <div id="game-ui" style="display: none; flex-direction: column; gap: 20px; align-items: center; width: 100%;">
+            <div class="scoreboard">
+            <div class="score p1-score">
+                <span class="name">JUGADOR 1</span>
+                <span id="score1">0</span>
+            </div>
+            <div class="timer" id="timer">03:00</div>
+            <div class="score p2-score">
+                <span id="score2">0</span>
+                <span class="name">CPU</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        <div class="game-controls">
+            <button id="btn-pause" class="menu-btn secondary-btn pause-btn">Pausar</button>
+            <button id="btn-back-menu" class="menu-btn secondary-btn">Volver al Menú</button>
+        </div>
+        <div class="controls-info">
+            <p><strong>Jugador 1:</strong> WAS-E o Flechas / D:Chute / Click:Chute Dir / Espacio:Fuerte</p>
+            <p><strong>CPU:</strong> Automático</p>
+        </div>
+        </div>
+    </div>
+    <audio id="bg-music" src="menu.mp3" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>
